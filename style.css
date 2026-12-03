@@ -1535,3 +1535,32 @@ body.invitation-open {
     position: relative;
     z-index: 1001;
 }
+
+
+
+/* Mobile falling petals fix */
+#petal-container {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.petal {
+    display: block;
+    position: absolute;
+    visibility: visible;
+    opacity: 0;
+    -webkit-animation: petalFall linear infinite;
+    animation: petalFall linear infinite;
+    will-change: transform, opacity;
+}
+
+@media (max-width: 600px) {
+    .petal {
+        font-size: 18px !important;
+    }
+}
