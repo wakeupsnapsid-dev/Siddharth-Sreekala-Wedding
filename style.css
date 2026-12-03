@@ -1,0 +1,1421 @@
+
+/* ==========================================
+   SIDDHARTH & SREEKALA - WEDDING WEBSITE
+   Complete consolidated stylesheet
+========================================== */
+
+/* ==========================================
+   1. GLOBAL STYLES
+========================================== */
+
+:root {
+    --cream: #faf5e9;
+    --dark: #493421;
+    --gold: #ad813e;
+    --light-gold: #d8bd85;
+    --white: #fffdf8;
+    --soft-brown: #806746;
+    --border-gold: #e7d8b9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ==========================================
+   2. MAIN HERO SECTION
+========================================== */
+
+.hero {
+    min-height: 100vh;
+    padding: 55px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    border: 9px solid var(--light-gold);
+    outline: 1px solid var(--gold);
+    outline-offset: -17px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fffdf5 0%,
+            #f7eedb 75%,
+            #efe1c5 100%
+        );
+}
+
+.hero::before,
+.hero::after {
+    content: "❀";
+    position: absolute;
+    color: var(--light-gold);
+    font-size: 90px;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+.hero::before {
+    top: 30px;
+    left: 25px;
+}
+
+.hero::after {
+    bottom: 30px;
+    right: 25px;
+}
+
+.top-label {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 11px;
+}
+
+.lamp {
+    font-size: 65px;
+    margin: 28px 0 15px;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 2px #d6a64e);
+    }
+
+    to {
+        filter: drop-shadow(0 0 15px #e6bc68);
+    }
+}
+
+.invitation,
+.hero-message {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--soft-brown);
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 10vw, 90px);
+    line-height: 1.05;
+    font-weight: 500;
+    margin: 22px 0;
+    color: var(--dark);
+}
+
+.ampersand {
+    display: block;
+    color: var(--gold);
+    font-size: 45px;
+    font-style: italic;
+    margin: 5px 0;
+}
+
+.ornament {
+    color: var(--gold);
+    letter-spacing: 8px;
+    margin: 12px 0 20px;
+}
+
+.hero-message {
+    max-width: 360px;
+}
+
+.wedding-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 30px 0;
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.wedding-date strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 75px;
+    line-height: 1;
+    color: var(--dark);
+    font-weight: 500;
+    margin: 5px 0;
+}
+
+.gold-button {
+    text-decoration: none;
+    background: var(--gold);
+    color: white;
+    padding: 15px 27px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.gold-button:hover {
+    background: var(--dark);
+}
+
+.bottom-decoration {
+    color: var(--gold);
+    margin-top: 35px;
+    font-size: 25px;
+}
+
+/* ==========================================
+   3. GENERAL SECTIONS
+========================================== */
+
+.section {
+    padding: 85px 20px;
+    text-align: center;
+    max-width: 900px;
+    margin: auto;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.section h2,
+.countdown-section h2,
+footer h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    font-weight: 500;
+}
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 22px auto;
+}
+
+/* ==========================================
+   4. COUPLE PHOTOGRAPH SECTION
+========================================== */
+
+.couple-section {
+    padding: 85px 20px;
+    text-align: center;
+    background: #f5ecd9;
+}
+
+.couple-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 15px;
+}
+
+.couple-photo-frame {
+    max-width: 430px;
+    margin: 35px auto;
+    padding: 10px;
+    background: var(--white);
+    border: 1px solid #c5a46a;
+    box-shadow: 0 12px 35px rgba(73, 52, 33, 0.15);
+}
+
+.couple-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.couple-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 500;
+    color: var(--dark);
+}
+
+.couple-names span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.couple-caption {
+    font-size: 13px;
+    color: var(--soft-brown);
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+.couple-decoration {
+    color: var(--gold);
+    margin-top: 25px;
+    letter-spacing: 8px;
+}
+
+/* ==========================================
+   5. WEDDING DETAILS
+========================================== */
+
+.details-card {
+    background: var(--white);
+    border: 1px solid var(--border-gold);
+    padding: 40px 20px;
+    max-width: 470px;
+    margin: 35px auto 0;
+    box-shadow: 0 10px 35px #4934210d;
+}
+
+.detail-icon {
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.details-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.details-card p {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--soft-brown);
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 22px;
+}
+
+.text-link:hover {
+    color: var(--dark);
+}
+
+/* ==========================================
+   6. COUNTDOWN SECTION
+========================================== */
+
+.countdown-section {
+    background: var(--dark);
+    color: #fff8e9;
+    text-align: center;
+    padding: 75px 15px;
+}
+
+.countdown-section .eyebrow {
+    color: var(--light-gold);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.countdown div {
+    min-width: 65px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.countdown strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    font-weight: 500;
+    color: var(--light-gold);
+}
+
+.countdown span {
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================
+   7. OUR STORY
+========================================== */
+
+.story > p:not(.eyebrow):not(.story-names) {
+    max-width: 550px;
+    margin: 0 auto;
+    color: var(--soft-brown);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.story-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--gold);
+    margin-top: 25px;
+    font-style: italic;
+}
+
+/* ==========================================
+   8. GALLERY
+========================================== */
+
+.gallery-placeholder {
+    background: #f0e5cf;
+    padding: 65px 20px;
+    border: 1px dashed var(--gold);
+    margin-top: 30px;
+    color: var(--soft-brown);
+}
+
+.gallery-placeholder span {
+    font-size: 35px;
+    color: var(--gold);
+}
+
+.gallery-placeholder p {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* ==========================================
+   9. FOOTER
+========================================== */
+
+footer {
+    background: var(--dark);
+    color: #fff8e9;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+footer h2 {
+    color: var(--light-gold);
+    margin: 12px 0;
+}
+
+footer p {
+    font-size: 12px;
+    line-height: 2;
+    color: #e0ceb0;
+}
+
+.footer-flower {
+    color: var(--light-gold);
+    font-size: 35px;
+}
+
+.footer-date {
+    letter-spacing: 4px;
+    margin-top: 20px;
+}
+
+.copyright {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 35px;
+    color: var(--light-gold);
+}
+
+/* ==========================================
+   10. REALISTIC WEDDING ENVELOPE OPENING
+========================================== */
+
+/* Fullscreen cover */
+
+.invitation-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fffdf5 0%,
+            #f5ead3 75%,
+            #ead9b9 100%
+        );
+
+    transition:
+        opacity 0.9s ease,
+        visibility 0.9s ease;
+}
+
+/* Envelope scene */
+
+.envelope-scene {
+    position: relative;
+
+    width: min(580px, 90vw);
+    height: min(370px, 65vw);
+    min-height: 260px;
+
+    perspective: 1400px;
+
+    filter:
+        drop-shadow(
+            0 25px 30px rgba(73, 52, 33, 0.18)
+        );
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+/* Envelope back */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        145deg,
+        #fffdf5,
+        #e9d8b7
+    );
+
+    border: 2px solid #c5a46a;
+    border-radius: 5px;
+
+    z-index: 1;
+}
+
+/* Invitation card */
+
+.envelope-card {
+    position: absolute;
+
+    left: 8%;
+    top: 5%;
+
+    width: 84%;
+    height: 90%;
+
+    padding: 12px;
+
+    background: var(--white);
+    border: 1px solid #c5a46a;
+
+    z-index: 2;
+
+    transition:
+        transform 1.3s cubic-bezier(.22, .8, .25, 1),
+        top 1.3s cubic-bezier(.22, .8, .25, 1);
+}
+
+/* Mini invitation design */
+
+.mini-card-border {
+    height: 100%;
+    width: 100%;
+
+    border: 1px solid var(--light-gold);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #fffdf8,
+            #f8f0df
+        );
+}
+
+.mini-card-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+.mini-card-flower {
+    font-size: 25px;
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+.mini-card-border h2 {
+    font-family: 'Great Vibes', 'Pinyon Script', cursive;
+    font-size: clamp(30px, 6vw, 43px);
+    font-weight: 400;
+    color: #9c7a3c;
+}
+
+.mini-card-border h2 span {
+    font-size: 20px;
+    font-style: italic;
+}
+
+.mini-card-divider {
+    color: var(--gold);
+    margin: 8px 0;
+}
+
+.mini-card-border p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    letter-spacing: 4px;
+    color: var(--dark);
+}
+
+.mini-card-blessing {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-top: 10px;
+}
+
+/* Front envelope pocket */
+
+.envelope-pocket {
+    position: absolute;
+    inset: 0;
+
+    z-index: 4;
+
+    background:
+        linear-gradient(
+            150deg,
+            #f4e8d0,
+            #e8d5b1
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            50% 58%,
+            100% 0,
+            100% 100%,
+            0 100%
+        );
+
+    border-radius: 4px;
+}
+
+/* Envelope top flap */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+
+    background:
+        linear-gradient(
+            160deg,
+            #fff9eb,
+            #dfc99f
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 62%
+        );
+
+    transform-origin: top center;
+    transform: rotateX(0deg);
+
+    transition:
+        transform 0.9s cubic-bezier(.4, 0, .2, 1);
+
+    backface-visibility: visible;
+}
+
+/* Wax seal */
+
+.envelope-seal {
+    position: absolute;
+
+    z-index: 6;
+
+    left: 50%;
+    top: 39%;
+
+    transform: translate(-50%, -50%);
+
+    width: 66px;
+    height: 66px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #e2c57c,
+            #ad813e 65%,
+            #795323
+        );
+
+    border: 3px solid #d9bb76;
+
+    box-shadow:
+        0 4px 8px rgba(73, 52, 33, 0.25),
+        inset 0 2px 5px rgba(255, 255, 255, .35);
+
+    color: #fff5dc;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    font-weight: 600;
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.5s ease;
+}
+
+.envelope-seal small {
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Open envelope button */
+
+.envelope-open-button {
+    position: absolute;
+
+    left: 50%;
+    bottom: -75px;
+
+    transform: translateX(-50%);
+
+    padding: 15px 28px;
+
+    border: 1px solid var(--gold);
+    background: var(--gold);
+    color: white;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+
+.envelope-open-button span {
+    margin-left: 12px;
+    font-size: 15px;
+}
+
+.envelope-open-button:hover {
+    background: var(--dark);
+    transform: translate(-50%, -3px);
+}
+
+/* ==========================================
+   11. ENVELOPE OPENING ANIMATION
+========================================== */
+
+/* Open the envelope flap */
+
+.envelope-scene.is-opening .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Remove wax seal */
+
+.envelope-scene.is-opening .envelope-seal {
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.5);
+}
+
+/* Slide invitation card out */
+
+.envelope-scene.is-opening .envelope-card {
+    top: -48%;
+
+    transform: translateY(-15%);
+
+    z-index: 3;
+}
+
+/* Hide envelope button */
+
+.envelope-scene.is-opening .envelope-open-button {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Fade away envelope */
+
+.invitation-cover.envelope-finished .envelope-scene {
+    opacity: 0;
+
+    transform:
+        translateY(35px)
+        scale(.9);
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   12. FULL WEDDING INVITATION COVER
+========================================== */
+
+.cover-border {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: calc(100% - 24px);
+    max-width: 620px;
+
+    min-height: min(850px, calc(100vh - 24px));
+    max-height: calc(100vh - 24px);
+
+    padding: 35px 25px;
+
+    border: 2px solid var(--gold);
+
+    outline: 1px solid var(--light-gold);
+    outline-offset: -10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            ellipse,
+            #fffdf5,
+            #f5ead3
+        );
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.94);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s ease;
+}
+
+/* Decorative corners */
+
+.cover-border::before,
+.cover-border::after {
+    content: "❀";
+
+    position: absolute;
+
+    color: #c9a66a;
+    opacity: .5;
+
+    font-size: 48px;
+
+    pointer-events: none;
+}
+
+.cover-border::before {
+    top: 20px;
+    left: 20px;
+}
+
+.cover-border::after {
+    bottom: 20px;
+    right: 20px;
+}
+
+/* Reveal invitation after envelope opens */
+
+.invitation-cover.envelope-finished .cover-border {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+/* Cover content */
+
+.cover-top {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 5px;
+}
+
+.cover-lamp {
+    font-size: 60px;
+    margin: 20px 0 12px;
+
+    animation: lampGlow 2.5s infinite alternate;
+}
+
+@keyframes lampGlow {
+    from {
+        filter: drop-shadow(0 0 2px #d5a64e);
+    }
+
+    to {
+        filter: drop-shadow(0 0 16px #d5a64e);
+    }
+}
+
+.cover-intro {
+    color: var(--soft-brown);
+    font-size: 13px;
+}
+
+/* Couple names - Calligraphy */
+
+.cover-names {
+    font-family: 'Great Vibes', 'Pinyon Script', cursive;
+
+    font-size: clamp(45px, 11vw, 75px);
+    font-weight: 400;
+
+    line-height: 1.05;
+    letter-spacing: .01em;
+
+    margin: 18px 0;
+
+    color: #9c7a3c;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8a682a 0%,
+            #d4af37 35%,
+            #f3e29c 50%,
+            #c59b27 65%,
+            #7d5d23 100%
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(
+            0 1px 1px rgba(73, 52, 33, .18)
+        );
+}
+
+.cover-names span {
+    display: block;
+
+    color: var(--gold);
+
+    font-size: 35px;
+    font-style: italic;
+
+    margin: 8px;
+}
+
+.cover-ornament {
+    color: var(--gold);
+    letter-spacing: 8px;
+    margin: 12px 0;
+}
+
+.cover-message {
+    max-width: 310px;
+
+    color: var(--soft-brown);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* Wedding date on cover */
+
+.cover-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin: 18px 0;
+}
+
+.cover-date strong {
+    color: var(--dark);
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    font-weight: 500;
+
+    line-height: 1.1;
+}
+
+/* Explore invitation button */
+
+.open-invitation {
+    border: 1px solid var(--gold);
+    background: var(--gold);
+
+    color: white;
+
+    padding: 15px 28px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: .3s ease;
+}
+
+.open-invitation span {
+    margin-left: 12px;
+    font-size: 16px;
+}
+
+.open-invitation:hover {
+    background: var(--dark);
+    border-color: var(--dark);
+
+    transform: translateY(-3px);
+}
+
+.cover-footer {
+    color: var(--gold);
+
+    font-size: 9px;
+    letter-spacing: 3px;
+
+    margin-top: 20px;
+}
+
+/* ==========================================
+   13. FINAL TRANSITION TO WEBSITE
+========================================== */
+
+.invitation-cover.closed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* ==========================================
+   14. RESPONSIVE DESIGN - TABLETS & MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .section {
+        padding: 70px 20px;
+    }
+
+    .section h2,
+    .countdown-section h2,
+    footer h2 {
+        font-size: 38px;
+    }
+
+    .countdown {
+        gap: 25px;
+    }
+
+    .envelope-scene {
+        width: 90vw;
+    }
+}
+
+@media (max-width: 480px) {
+
+    /* Main hero */
+
+    .hero {
+        padding: 45px 15px;
+        border-width: 6px;
+        outline-offset: -12px;
+    }
+
+    .top-label {
+        letter-spacing: 3px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 12vw, 65px);
+    }
+
+    /* General sections */
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .section h2,
+    .countdown-section h2,
+    footer h2 {
+        font-size: 34px;
+    }
+
+    /* Countdown */
+
+    .countdown {
+        gap: 20px;
+    }
+
+    .countdown div {
+        min-width: 55px;
+    }
+
+    .countdown strong {
+        font-size: 36px;
+    }
+
+    /* Couple photo */
+
+    .couple-section {
+        padding: 65px 20px;
+    }
+
+    .couple-names {
+        font-size: 32px;
+    }
+
+    /* Envelope */
+
+    .invitation-cover {
+        padding: 12px;
+    }
+
+    .envelope-scene {
+        width: 88vw;
+        height: 58vw;
+        min-height: 220px;
+    }
+
+    .envelope-seal {
+        width: 54px;
+        height: 54px;
+        font-size: 20px;
+    }
+
+    .envelope-open-button {
+        bottom: -65px;
+        padding: 13px 22px;
+        font-size: 9px;
+    }
+
+    /* Invitation reveal */
+
+    .cover-border {
+        width: calc(100% - 20px);
+        min-height: calc(100vh - 20px);
+        max-height: calc(100vh - 20px);
+
+        padding: 25px 16px;
+    }
+
+    .cover-lamp {
+        font-size: 48px;
+        margin: 12px 0 8px;
+    }
+
+    .cover-top {
+        letter-spacing: 3px;
+    }
+
+    .cover-names {
+        font-size: clamp(43px, 12vw, 60px);
+        margin: 12px 0;
+    }
+
+    .cover-date {
+        margin: 12px 0;
+    }
+
+    .cover-date strong {
+        font-size: 52px;
+    }
+
+    .cover-footer {
+        margin-top: 12px;
+    }
+
+    .cover-border::before,
+    .cover-border::after {
+        font-size: 30px;
+    }
+}
+
+/* ==========================================
+   15. ACCESSIBILITY - REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .lamp,
+    .cover-lamp {
+        animation: none;
+    }
+
+    .envelope-flap,
+    .envelope-card,
+    .envelope-seal,
+    .envelope-scene,
+    .cover-border,
+    .invitation-cover {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+.invitation-cover.envelope-finished .cover-border {
+    z-index: 10;
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.seal-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    line-height: 1;
+    display: inline-block;
+}
+
+.seal-heart {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0;
+    vertical-align: 3px;
+    margin: 0 3px;
+}
+
+/* For Scroll
+/* Prevent scrollbar during envelope opening animation */
+html,
+body {
+    overflow-x: hidden;
+}
+
+.invitation-cover {
+    overflow: hidden;
+}
+
+.envelope-scene {
+    overflow: visible;
+}
+
+body {
+    overflow-y: hidden;
+}
+
+body.invitation-open {
+    overflow-y: auto;
+}
+
+.invitation-cover.closed {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.invitation-cover {
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* Clickable golden wax seal */
+
+.envelope-seal {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font: inherit;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    z-index: 10;
+}
+
+.envelope-seal:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    filter: brightness(1.12);
+}
+
+.envelope-seal:active {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+.envelope-seal:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* Hide old open button if still present */
+.envelope-open-button {
+    display: none !important;
+}
+
+/* Click instruction below golden seal */
+.seal-hint {
+    position: absolute;
+    top: 78%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+
+    white-space: nowrap;
+    animation: hintFade 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.hint-line {
+    width: 22px;
+    height: 1px;
+    background: var(--light-gold);
+}
+
+/* Gentle seal highlight */
+.envelope-seal {
+    animation: sealGlow 2s ease-in-out infinite;
+}
+
+@keyframes sealGlow {
+    0%, 100% {
+        filter: brightness(1);
+        box-shadow: 0 0 0 rgba(216, 189, 133, 0);
+    }
+
+    50% {
+        filter: brightness(1.15);
+        box-shadow: 0 0 18px rgba(216, 189, 133, 0.55);
+    }
+}
+
+@keyframes hintFade {
+    0%, 100% {
+        opacity: 0.65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Stop highlighting once envelope opens */
+.envelope-scene.is-opening .envelope-seal,
+.envelope-scene.is-opening .seal-hint {
+    animation: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Instruction below the golden seal */
+.seal-hint {
+    position: absolute;
+    top: 85%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: max-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    z-index: 20;
+    color: #ad813e;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    white-space: nowrap;
+    opacity: 1;
+    visibility: visible;
+
+    animation: hintFade 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.hint-line {
+    width: 20px;
+    height: 1px;
+    background: #ad813e;
+}
+
+@keyframes hintFade {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Hide hint during opening */
+.envelope-scene.is-opening .seal-hint {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+}
