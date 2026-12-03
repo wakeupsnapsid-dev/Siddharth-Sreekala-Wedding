@@ -1,46 +1,99 @@
 
-// Wedding date and time in Indian Standard Time
-const weddingDate = new Date("2027-04-25T09:30:00+05:30").getTime();
+document.addEventListener("DOMContentLoaded", function () {
 
-function updateCountdown() {
-    const now = new Date().getTime();
-    const difference = weddingDate - now;
+    // =====================================
+    // ENVELOPE ELEMENTS
+    // =====================================
 
-    if (difference <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
-        return;
+    const invitationCover = document.getElementById("invitationCover");
+    const envelopeScene = document.getElementById("envelopeScene");
+    const openEnvelope = document.getElementById("openEnvelope");
+    const openInvitation = document.getElementById("openInvitation");
+
+    let envelopeOpened = false;
+
+    // =====================================
+    // STEP 1: OPEN ENVELOPE
+    // =====================================
+
+
+openEnvelope.addEventListener("click", function () {
+
+    if (envelopeScene.classList.contains("is-opening")) return;
+
+    envelopeScene.classList.add("is-opening");
+
+    setTimeout(function () {
+        invitationCover.classList.add("closed");
+        document.body.classList.add("invitation-open");
+    }, 2500);
+
+});
+
+    // =====================================
+    // STEP 2: ENTER MAIN WEDDING WEBSITE
+    // =====================================
+
+    if (openInvitation && invitationCover) {
+
+        openInvitation.addEventListener("click", function () {
+
+            invitationCover.classList.add("closed");
+
+            document.body.classList.add("invitation-opened");
+
+        });
+
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
 
-    document.getElementById("days").textContent = String(days).padStart(2, "0");
-    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-}
+    // =====================================
+    // WEDDING COUNTDOWN
+    // =====================================
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
+    const weddingDate = new Date(
+        "2027-04-25T09:30:00+05:30"
+    ).getTime();
 
-// Wedding invitation opening animation
+    function updateCountdown() {
 
-const openButton = document.getElementById("openInvitation");
-const invitationCover = document.getElementById("invitationCover");
+        const now = new Date().getTime();
+        const distance = weddingDate - now;
 
-openButton.addEventListener("click", function () {
+        const days = document.getElementById("days");
+        const hours = document.getElementById("hours");
+        const minutes = document.getElementById("minutes");
+        const seconds = document.getElementById("seconds");
 
-    invitationCover.classList.add("closed");
+        if (!days || !hours || !minutes || !seconds) return;
 
-    // Allow guests to explore from the beginning
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+        if (distance <= 0) {
+            days.textContent = "00";
+            hours.textContent = "00";
+            minutes.textContent = "00";
+            seconds.textContent = "00";
+            return;
+        }
+
+        days.textContent = Math.floor(
+            distance / (1000 * 60 * 60 * 24)
+        ).toString().padStart(2, "0");
+
+        hours.textContent = Math.floor(
+            (distance / (1000 * 60 * 60)) % 24
+        ).toString().padStart(2, "0");
+
+        minutes.textContent = Math.floor(
+            (distance / (1000 * 60)) % 60
+        ).toString().padStart(2, "0");
+
+        seconds.textContent = Math.floor(
+            (distance / 1000) % 60
+        ).toString().padStart(2, "0");
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
 
 });
