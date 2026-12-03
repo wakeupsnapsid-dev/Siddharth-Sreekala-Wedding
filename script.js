@@ -43,12 +43,12 @@ if (openEnvelope && envelopeScene && invitationCover) {
 
         // Automatically reveal main wedding website
         setTimeout(function () {
+    invitationCover.classList.add("closed");
+    document.body.classList.add("invitation-open");
 
-            invitationCover.classList.add("closed");
+    startPetalAnimation();
 
-            document.body.classList.add("invitation-open");
-
-        }, 2500);
+}, 2500);
 
     });
 
@@ -205,3 +205,63 @@ setInterval(updateCountdown, 1000);
 /* ==========================================
    END OF JAVASCRIPT
 ========================================== */
+
+
+
+/* ==========================================
+   FALLING FLOWER PETALS
+========================================== */
+
+
+/* ==========================================
+   FALLING FLOWER PETALS
+   Start only after envelope opens
+========================================== */
+
+
+/* ==========================================
+   FALLING FLOWER PETALS
+========================================== */
+
+function startPetalAnimation() {
+    const petalContainer = document.getElementById("petal-container");
+
+    if (!petalContainer || petalContainer.dataset.started === "true") return;
+
+    petalContainer.dataset.started = "true";
+
+    const petalSymbols = ["🌸", "🌷", "✿", "❀"];
+    const petalCount = window.innerWidth < 600 ? 12 : 22;
+
+    for (let i = 0; i < petalCount; i++) {
+        const petal = document.createElement("span");
+
+        petal.className = "petal";
+        petal.textContent = petalSymbols[
+            Math.floor(Math.random() * petalSymbols.length)
+        ];
+
+        petal.style.left = Math.random() * 100 + "%";
+        petal.style.fontSize = (12 + Math.random() * 12) + "px";
+        petal.style.animationDuration = (9 + Math.random() * 10) + "s";
+        petal.style.animationDelay = (-Math.random() * 18) + "s";
+
+        petal.addEventListener("animationiteration", function () {
+    const photo = document.querySelector(".couple-photo-frame");
+
+    if (photo) {
+        const rect = photo.getBoundingClientRect();
+        const x = window.innerWidth * (parseFloat(petal.style.left) / 100);
+
+        if (x >= rect.left && x <= rect.right) {
+            petal.style.visibility = "hidden";
+        } else {
+            petal.style.visibility = "visible";
+        }
+    }
+});
+
+petalContainer.appendChild(petal);
+    }
+}
+
